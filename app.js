@@ -7,7 +7,7 @@ let sel = 0;
 const $ = id => document.getElementById(id);
 const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 0.5;
 
-fetch('data/machines.json').then(r => r.json()).then(init).catch(() => {
+fetch('machines.json').then(r => r.json()).then(init).catch(() => {
   $('board').textContent = 'Machine data did not load. Deploy to GitHub Pages, or run: python -m http.server';
 });
 
