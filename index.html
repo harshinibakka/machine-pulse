@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Pulse: know which machines are idle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap top">
+  <h1>Know which machines are idle before the supervisor walks past.</h1>
+  <p class="lede">Machine Pulse clips onto the power cable of any CNC, lathe or press in a small workshop. It tells the owner, on a phone, which machines are running, idle or behaving strangely.</p>
+  <form id="signup" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+    <label for="contact">Workshop owner or maintenance manager?</label>
+    <div class="row">
+      <input id="contact" name="contact" required placeholder="Phone or email">
+      <input name="machines" type="number" min="1" placeholder="No. of machines">
+      <button>Join the pilot</button>
+    </div>
+  </form>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="live">
+    <h2 id="live">Live floor (simulated data)</h2>
+    <div class="floor">
+      <div id="board" class="board"></div>
+      <div class="detail">
+        <h3 id="dname"></h3>
+        <canvas id="chart" width="560" height="220" aria-label="Current draw of the selected machine"></canvas>
+        <p class="hint">Line: current in amps. Band: normal range learned from this machine’s own recent readings.</p>
+        <button id="fault">Simulate a fault on this machine</button>
+        <ul id="alerts" class="alerts" aria-live="polite"><li class="empty">No alerts yet. Simulate a fault to see one.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="eco">
+    <h2 id="eco">What it is worth to one workshop</h2>
+    <div class="calc">
+      <label>Machines <input id="cm" type="number" value="10" min="1"></label>
+      <label>Cost of one machine-hour (₹) <input id="cr" type="number" value="800" min="0"></label>
+      <label>Idle hours recovered per machine per week <input id="ch" type="number" value="2" min="0" step="0.5"></label>
+    </div>
+    <p id="out" class="out"></p>
+    <p class="hint">Assumptions: sensor kit ₹1,500 per machine one-time, subscription ₹400 per machine per month. Replace these with what the owners you interview tell you.</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Prototype for the Zero-to-One Venture Foundry 2026. Readings above are simulated. Hardware: ESP32 plus clamp-on current sensor, see <a href="docs/schematic.svg">the wiring sketch</a>.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
